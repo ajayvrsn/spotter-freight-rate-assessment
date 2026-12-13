@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+catboost_info/
+
+# Spotter's assessment files
+/train-test.csv
+/validation.csv
+/validation-predictions-template.csv
+/december-chart-inputs.csv
+/freight-rate-ml-assessment-1-.pdf
+
+# Generated results
+/validation_predictions.csv
+/december_predictions.csv
+/validation_metrics.json
+/scorer_results/
+/output/
