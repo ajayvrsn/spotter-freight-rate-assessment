@@ -2,5 +2,4 @@ catboost==1.2.10
 matplotlib==3.11.2
 numpy==2.5.5
 pandas==2.3.3
-reportlab==4.5.1
 scikit-learn==1.10.0

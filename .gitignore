@@ -10,8 +10,10 @@ catboost_info/
 /freight-rate-ml-assessment-1-.pdf
 
 # Generated results
-/validation_predictions.csv
 /december_predictions.csv
 /validation_metrics.json
 /scorer_results/
-/output/
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/freight_rate_report.pdf

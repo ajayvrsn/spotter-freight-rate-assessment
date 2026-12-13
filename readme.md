@@ -20,7 +20,6 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe train.py
 .\.venv\Scripts\python.exe score.py --predictions validation_predictions.csv --december-predictions december_predictions.csv
-.\.venv\Scripts\python.exe make_report.py
 ```
 
 In Git Bash on Windows, use `./.venv/Scripts/python.exe` in the same commands. On macOS and Linux, use `./.venv/bin/python`. To read the input files from another folder, add `--data-dir "PATH"` to the training command.
@@ -33,14 +32,9 @@ January through July trained the models for the August test. Adding August to tr
 
 October was reserved for a separate check after model selection. A second check held eight cities out of training and measured performance on September loads involving those cities. The chosen CatBoost model was then fitted on all 48,000 labeled loads. Predictions are matched to the template by `load_id`.
 
-## Outputs
+## Submission files
 
-| File | Purpose |
-| --- | --- |
-| `validation_predictions.csv` | Submission with exactly `load_id,predicted_rate` and 12,000 rows |
-| `december_predictions.csv` | One estimate per day for the fixed December route |
-| `validation_metrics.json` | Local scores from the August, September, October, and unfamiliar-city checks |
-| `scorer_results/candidate_december.png` | December chart created by the supplied scorer |
-| `output/pdf/freight_rate_report.pdf` | Submission report with the chart and validation results |
+- [Predictions CSV](validation_predictions.csv) contains 12,000 rows with the columns `load_id,predicted_rate`.
+- [Freight rate report](output/pdf/freight_rate_report.pdf) explains the validation split and model choice and includes the December chart.
 
-Spotter's scorer checks the two prediction files and draws the December chart. Spotter evaluates accuracy against the actual November and December rates it holds.
+Training also writes `december_predictions.csv` and `validation_metrics.json`. Spotter's scorer checks the two prediction files and creates `scorer_results/candidate_december.png`. Spotter evaluates accuracy against the actual November and December rates it holds.
